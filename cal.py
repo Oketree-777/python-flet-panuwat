@@ -37,7 +37,6 @@ def main(page: ft.Page):
         ["4", "5", "6", "×"],
         ["1", "2", "3", "-"],
         ["C", "0", "=", "+"],
-        ["%", ".", "^", "√"],  # เพิ่ม ^ (ยกกำลัง) และ √ (รากที่สอง) แทนช่องว่าง
     ]
 
     # สร้าง UI ของเครื่องคิดเลข
@@ -52,13 +51,8 @@ def main(page: ft.Page):
                 controls=[
                     ft.Row(
                         controls=[
-                            ft.ElevatedButton(
-                                text=text,
-                                on_click=on_button_click,
-                                expand=True,
-                                height=50,
-                                style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=10))
-                            ) for text in row if text  # สร้างเฉพาะปุ่มที่มีข้อความ
+                            ft.ElevatedButton(text=text, on_click=on_button_click, expand=True, height=50, style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=10))) 
+                            for text in row
                         ],
                         alignment=ft.MainAxisAlignment.CENTER,
                     )
